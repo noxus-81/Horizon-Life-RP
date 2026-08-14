@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Life RP - Serveur GTA V Roleplay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+        }
+
+        .logo-container span {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a.nav-link {
+            color: #d1d5db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a.nav-link:hover {
+            color: #6366f1;
+        }
+
+        .btn-tiktok {
+            background: #000000;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .btn-tiktok:hover {
+            transform: translateY(-2px);
+            border-color: #fe2c55;
+            box-shadow: 0 4px 15px rgba(254, 44, 85, 0.4);
+        }
+
+        .btn-discord {
+            background: linear-gradient(135deg, #5865F2, #4752C4);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-discord:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(11, 15, 25, 0.7), rgba(11, 15, 25, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 8%;
+            background: #0e1322;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #6366f1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .feature-card p {
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        /* Staff Section */
+        .staff-section {
+            padding: 100px 8%;
+            background: #0b0f19;
+            text-align: center;
+        }
+
+        .staff-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .staff-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #6366f1;
+            text-align: center;
+        }
+
+        .criteria-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .criteria-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+            color: #d1d5db;
+            line-height: 1.6;
+        }
+
+        .criteria-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .criteria-list li strong {
+            color: #ffffff;
+        }
+
+        .apply-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-apply {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 16px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-apply:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(16, 185, 129, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #070911;
+            color: #6b7280;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Horizon Life RP Logo" id="server-logo">
+            <span>Horizon Life RP</span>
+        </div>
+        <nav>
+            <a href="#accueil" class="nav-link">Accueil</a>
+            <a href="#presentation" class="nav-link">Le Serveur</a>
+            <a href="#devenir-staff" class="nav-link">Devenir Staff</a>
+            <a href="#fondateurs" class="nav-link">Les Fondateurs</a>
+            <a href="https://www.tiktok.com/@horizon_life_rp1?is_from_webapp=1&sender_device=pc" target="_blank" class="btn-tiktok">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                TikTok
+            </a>
+            <a href="https://discord.gg/8DhcGXuyUs" target="_blank" class="btn-discord">Rejoindre le Discord</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <h1>Bienvenue sur <span>Horizon Life RP</span></h1>
+        <p>Plongez dans une expérience de Roleplay immersive, inédite et réaliste sur GTA V. Créez votre histoire, forgez vos ambitions.</p>
+        <div class="hero-buttons">
+            <a href="#presentation" class="btn-primary">Découvrir le projet</a>
+            <a href="#devenir-staff" class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);">Devenir Staff</a>
+            <a href="https://discord.gg/8DhcGXuyUs" target="_blank" class="btn-discord">Rejoindre l'aventure</a>
+        </div>
+    </section>
+
+    <!-- Presentation Section -->
+    <section class="features" id="presentation">
+        <h2 class="section-title">Pourquoi choisir Horizon Life ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🎭 Un Roleplay Unique</h3>
+                <p>Des mécaniques poussées et un cadre pensé pour favoriser les interactions immersives, les scènes de qualité et le développement de votre personnage.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🛠️ Équipe à l'écoute</h3>
+                <p>Un staff passionné, actif et transparent, présent au quotidien pour veiller à la bonne ambiance et faire évoluer le serveur selon vos retours.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Scripts Exclusifs</h3>
+                <p>Un développement technique optimisé, des interfaces fluides (comme notre panel de service staff) et de nouveaux contenus réguliers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Recruitment Section -->
+    <section class="staff-section" id="devenir-staff">
+        <h2 class="section-title">Rejoindre l'équipe</h2>
+        <div class="staff-container">
+            <h3>🛡️ Critères de Recrutement Staff</h3>
+            <ul class="criteria-list">
+                <li><strong>Âge et Maturité :</strong> Faire preuve d'une grande maturité, de sang-froid, de neutralité et d'impartialité en toute circonstance.</li>
+                <li><strong>Expérience et Connaissance :</strong> Posséder une bonne connaissance générale des règles du serveur et du règlement Roleplay.</li>
+                <li><strong>Comportement Exemplaire :</strong> Avoir un casier en jeu propre (pas de sanctions lourdes ou répétées) et se montrer irréprochable envers la communauté.</li>
+                <li><strong>Disponibilité & Investissement :</strong> Être actif de manière régulière pour assurer le support, la modération et l'écoute des joueurs.</li>
+                <li><strong>Esprit d'équipe :</strong> Savoir travailler en équipe, accepter les remarques constructives et faire passer l'intérêt du serveur avant tout.</li>
+            </ul>
+            <div class="apply-container">
+                <p style="color: #9ca3af; margin-bottom: 20px;">Tu penses avoir le profil requis pour intégrer l'aventure de l'autre côté du décor ? Postule dès maintenant !</p>
+                <a href="https://forms.gle/e5SfnUWcxApiQDAM7" target="_blank" class="btn-apply">📝 Poster ma candidature Staff</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Fondateurs -->
+    <section class="staff-section" id="fondateurs" style="background: #0e1322;">
+        <h2 class="section-title">Nos Fondateurs</h2>
+        <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+            
+            <!-- Fondateur 1 (Toi) -->
+            <div class="feature-card" style="text-align: center; width: 250px;">
+                <img src="pdp Discord.jpg" alt="Fondateur" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid #6366f1; margin-bottom: 20px;">
+                <h3 style="margin-bottom: 5px;">𝓝𝓸𝔁𝓾𝓼</h3>
+                <p style="color: #6366f1; font-weight: 600; margin-bottom: 15px;">Fondateur Principal</p>
+                <a href="https://discord.com/users/1014189152813731912" target="_blank" style="color: #5865F2; text-decoration: none; font-size: 0.9rem;">noxus_81</a>
+            </div>
+
+            <!-- Fondateur 2 (Ton meilleur pote) -->
+            <div class="feature-card" style="text-align: center; width: 250px;">
+                <img src="PDP Discord Noé.png" alt="Fondateur" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid #a855f7; margin-bottom: 20px;">
+                <h3 style="margin-bottom: 5px;">Č𝖍ø𝖚𝔣𝖑𝖊𝖚𝖗</h3>
+                <p style="color: #a855f7; font-weight: 600; margin-bottom: 15px;">Fondateur secondaire</p>
+                <a href="https://discord.com/users/1309552335558672565" target="_blank" style="color: #5865F2; text-decoration: none; font-size: 0.9rem;">choufleur2031</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Horizon Life RP. Tous droits réservés. Conçu avec passion pour la communauté.</p>
+    </footer>
+
+</body>
+</html>
